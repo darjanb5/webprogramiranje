@@ -1,0 +1,148 @@
+/* -------------------- GLOBAL -------------------- */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+}
+
+/* -------------------- NAVIGATION -------------------- */
+nav {
+    background: #111;
+    color: #fff;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-left {
+    min-width: 150px;
+    color: #fff;
+    font-size: 16px;
+}
+
+.nav-center {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-center a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.nav-right {
+    min-width: 120px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.logout-btn {
+    background: #d40000;
+    border: none;
+    padding: 8px 14px;
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background: #b30000;
+}
+
+#loginNav,
+#loginNav:visited,
+#loginNav:hover,
+#loginNav:active,
+#loginNav:focus {
+    color: white;
+    text-decoration: none;
+}
+
+/* -------------------- PAGES -------------------- */
+.page { 
+    display: none; 
+    padding: 20px; 
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+}
+
+.visible { display: block; }
+
+/* -------------------- TIMSKI KONTEJNER -------------------- */
+.team-container {
+    display: flex;
+    flex-direction: column; /* cijela stranica je jedan stupac timova */
+    gap: 40px; /* razmak između timova */
+    margin-bottom: 40px;
+    align-items: center; /* centriranje redova timova */
+}
+
+.team-container h3 {
+    font-size: 22px;
+    text-align: center; /* naslov tima centriran */
+}
+
+/* RED kartica unutar tima */
+.team-grid {
+    display: flex; /* horizontalni red */
+    justify-content: center; /* centriranje kartica u redu */
+    gap: 20px; /* razmak između kartica */
+    flex-wrap: wrap; /* prelazak u novi red na manjim ekranima */
+}
+
+/* Kartice igrača */
+.team-grid .card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    width: 180px; /* fiksna širina kartice, taman stane 5 u redu */
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    text-align: left;
+}
+
+/* -------------------- FORMS -------------------- */
+form input, form textarea, form button {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    box-sizing: border-box;
+}
+
+#loginForm, #registerForm, #playerForm {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+form button {
+    background-color: #111;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+form button:hover {
+    background-color: #333;
+}
+
+/* Admin kartice – dugmad */
+#adminPlayers .card button {
+    margin-top: 5px;
+    padding: 5px 10px;
+    font-size: 14px;
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NBA Web Aplikacija</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="nav-left">
+        <span id="currentUser"></span>
+    </div>
+
+    <ul class="nav-center" id="nav-links">
+        <li><a href="#" onclick="navigate('home')">Početna</a></li>
+        <li><a href="#" onclick="navigate('players')">Igrači</a></li>
+        <li id="adminNav" style="display:none;"><a href="#" onclick="navigate('admin')">Admin Panel</a></li>
+    </ul>
+
+    <div class="nav-right">
+        <span id="userNav" style="display:none;"></span>
+        <button id="logoutNav" onclick="logout()" class="logout-btn" style="display:none;">Odjava</button>
+        <a id="loginNav" href="#" onclick="navigate('login')">Prijava</a>
+    </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main id="content">
+
+<!-- -------------------- POČETNA -------------------- -->
+<section id="home" class="page visible">
+    <div class="hero">
+        <img src="images/nba-logo.png" alt="NBA Logo" class="hero-logo" width="150" height="200"/>
+        <h1>Dobrodošli na NBA Portal</h1>
+        <p>Ovdje možete pratiti sve aktualne igrače, timove i statistike NBA lige u stvarnom vremenu.</p>
+        <p>Prijavite se da biste koristili napredne opcije, kao što je upravljanje igračima (admin) i praćenje vlastitih omiljenih timova.</p>
+        <a href="#" class="btn" onclick="navigate('players')">Pogledaj igrače</a>
+    </div>
+
+    <div class="home-info">
+        <div class="info-card">
+            <h3>Najnovije vijesti</h3>
+            <p>Pratite najnovije vijesti, transfere i statistike iz NBA lige.</p>
+        </div>
+        <div class="info-card">
+            <h3>Top igrači</h3>
+            <p>Pregledajte najbolje igrače sezone i njihove performanse.</p>
+        </div>
+        <div class="info-card">
+            <h3>Timovi</h3>
+            <p>Saznajte sve o timovima, njihovim trenerima i igračima.</p>
+        </div>
+    </div>
+</section>
+
+<!-- -------------------- IGRAČI -------------------- -->
+<section id="players" class="page">
+    <h2>NBA Igrači</h2>
+    <div id="playersContainer" class="grid"></div>
+</section>
+
+<!-- -------------------- LOGIN / REGISTER -------------------- -->
+<section id="login" class="page">
+    <h2>Prijava</h2>
+    <form id="loginForm">
+        <input type="text" id="loginUser" placeholder="Korisničko ime" required />
+        <input type="password" id="loginPass" placeholder="Lozinka" required />
+        <button type="submit">Prijavi se</button>
+    </form>
+
+    <h3>Registracija</h3>
+    <form id="registerForm">
+        <input type="text" id="regUser" placeholder="Korisničko ime" required />
+        <input type="email" id="regEmail" placeholder="Email" required />
+        <input type="password" id="regPass" placeholder="Lozinka" required />
+        <button>Registriraj se</button>
+    </form>
+</section>
+
+<!-- -------------------- ADMIN -------------------- -->
+<section id="admin" class="page">
+    <h2>Admin - Upravljanje igračima</h2>
+    <form id="playerForm">
+        <input type="hidden" id="playerId" />
+        <input type="text" id="playerName" placeholder="Ime igrača" required />
+        <input type="text" id="playerTeam" placeholder="Tim" required />
+        <input type="text" id="playerPos" placeholder="Pozicija" />
+        <input type="number" id="playerHeight" placeholder="Visina (cm)" />
+        <input type="number" id="playerWeight" placeholder="Težina (kg)" />
+        <textarea id="playerDesc" placeholder="Opis"></textarea>
+        <button>Spremi</button>
+    </form>
+    <div id="adminPlayers" class="grid"></div>
+</section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
